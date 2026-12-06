@@ -1,0 +1,48 @@
+name: 실거래 데이터 업데이트
+
+on:
+  schedule:
+    - cron: '0 20 * * *'   # 매일 한국 시간 새벽 5시
+  workflow_dispatch:
+    inputs:
+      full:
+        description: '최근 12개월 전체 다시 받기 (1이면 예)'
+        required: false
+        default: '0'
+      only:
+        description: '시험용: 일부 지역코드만 (예: 36110)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 실거래 데이터 받기
+        run: node scripts/update.mjs
+        env:
+          MOLIT_KEY: ${{ secrets.MOLIT_KEY }}
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+          FULL: ${{ github.event.inputs.full }}
+          ONLY: ${{ github.event.inputs.only }}
+      - name: 바뀐 데이터 올리기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "바뀐 데이터 없음"; else
+            git commit -m "data: $(TZ=Asia/Seoul date +%Y-%m-%d) 실거래 업데이트"
+            git push
+          fi

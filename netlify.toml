@@ -1,0 +1,19 @@
+[build]
+  publish = "."
+  command = ""
+
+# 데이터는 매일 바뀌니 짧게 저장하고 다시 확인
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=600, must-revalidate"
+
+[[headers]]
+  for = "/geo-*.json"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

@@ -8,7 +8,7 @@ import path from 'node:path';
 const MOLIT_KEY = process.env.MOLIT_KEY;
 const KAKAO_KEY = process.env.KAKAO_REST_KEY;
 if (!MOLIT_KEY) { console.error('MOLIT_KEY 비밀값이 없어요'); process.exit(1); }
-const DATA = path.resolve('data');
+const DATA = path.resolve(process.env.DATA_DIR || 'data'); // Actions에서는 data 브랜치 작업 폴더
 
 // ---- 지역
 const SEOUL = ['종로구:11110','중구:11140','용산구:11170','성동구:11200','광진구:11215','동대문구:11230','중랑구:11260','성북구:11290','강북구:11305','도봉구:11320','노원구:11350','은평구:11380','서대문구:11410','마포구:11440','양천구:11470','강서구:11500','구로구:11530','금천구:11545','영등포구:11560','동작구:11590','관악구:11620','서초구:11650','강남구:11680','송파구:11710','강동구:11740'];

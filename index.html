@@ -241,7 +241,9 @@ let FAV=LS.get('sj2-fav',{});const favKey=c=>c.key;const saveFav=()=>LS.set('sj2
 
 // ================= 데이터: 매일 새벽 자동 수집된 data/*.json 읽기 =================
 let META=null;
-async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(r.status);return r.json()}
+// 데이터: GitHub 저장소의 data 브랜치(매일 새벽 자동 갱신). 안 되면 같은 사이트의 data/ 폴더
+const DATA_BASES=['https://raw.githubusercontent.com/monaro9824/sejong-apt/data/data/','data/'];
+async function getJSON(name){let err;for(const b of DATA_BASES){try{const r=await fetch(b+name,{cache:'no-cache'});if(r.ok)return await r.json();err=new Error(r.status)}catch(e){err=e}}throw err}
 // 큰 저장소(IndexedDB) — 안 되면 localStorage
 const IDB={p:null,open(){if(!this.p)this.p=new Promise((res,rej)=>{const r=indexedDB.open('sj2',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return this.p},
   async get(k){try{const db=await this.open();return await new Promise(res=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>res(null)})}catch(e){return LS.get(k,null)}},
@@ -253,11 +255,11 @@ const STALE=12*3600e3;
 // 여러 구 데이터 읽기. 반환: {code:store}. 인터넷이 안 되면 기기에 저장된 것으로
 async function loadCodes(codes,label='실거래 데이터'){
   const stores={};let done=0,fail=0;const slow=setTimeout(()=>{$('#prog').dataset.busy=1;showProg(`${label} 불러오는 중…`)},400);
-  await Promise.all(codes.map(async code=>{try{const st=await getJSON(`data/${code}.json`);stores[code]=st;IDB.set('d-'+code,st)}catch(e){fail++;stores[code]=await store(code)}done++;if($('#prog').dataset.busy)showProg(`${label} 불러오는 중 ${done}/${codes.length}`)}));
+  await Promise.all(codes.map(async code=>{try{const st=await getJSON(`${code}.json`);stores[code]=st;IDB.set('d-'+code,st)}catch(e){fail++;stores[code]=await store(code)}done++;if($('#prog').dataset.busy)showProg(`${label} 불러오는 중 ${done}/${codes.length}`)}));
   clearTimeout(slow);delete $('#prog').dataset.busy;hideProg();
   if(fail)toast(fail===codes.length?'인터넷 연결을 확인해 주세요. 저장된 데이터로 보여드려요.':'일부 지역 데이터를 받지 못했어요.');
   return stores}
-async function loadMeta(){try{META=await getJSON('data/meta.json');const g=await getJSON('data/geo.json');for(const k in g)if(g[k]||!(k in GC))GC[k]=g[k]}catch(e){}}
+async function loadMeta(){try{META=await getJSON('meta.json');const g=await getJSON('geo.json');for(const k in g)if(g[k]||!(k in GC))GC[k]=g[k]}catch(e){}}
 const loadRegion=code=>loadCodes(RG(code).codes,RG(code).all?RG(code).name+' 데이터':'실거래 데이터');
 function showProg(t){const p=$('#prog');p.textContent=t;p.classList.add('show')}
 function hideProg(){$('#prog').classList.remove('show')}

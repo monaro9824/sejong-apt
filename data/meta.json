@@ -1,0 +1,241 @@
+{
+ "updated": "2027-01-01T20:28:09.942Z",
+ "months": [
+  "202502",
+  "202503",
+  "202504",
+  "202505",
+  "202506",
+  "202507",
+  "202508",
+  "202509",
+  "202510",
+  "202511",
+  "202512",
+  "202601",
+  "202602",
+  "202603",
+  "202604",
+  "202605",
+  "202606",
+  "202607",
+  "202608",
+  "202609",
+  "202610",
+  "202611",
+  "202612",
+  "202701"
+ ],
+ "regions": {
+  "11110": {
+   "trades": 1131,
+   "rents": 4372,
+   "complexes": 147,
+   "fails": 6
+  },
+  "11140": {
+   "trades": 1968,
+   "rents": 7493,
+   "complexes": 148,
+   "fails": 6
+  },
+  "11170": {
+   "trades": 2277,
+   "rents": 12744,
+   "complexes": 244,
+   "fails": 6
+  },
+  "11200": {
+   "trades": 5424,
+   "rents": 20084,
+   "complexes": 202,
+   "fails": 6
+  },
+  "11215": {
+   "trades": 2831,
+   "rents": 9723,
+   "complexes": 250,
+   "fails": 6
+  },
+  "11230": {
+   "trades": 6621,
+   "rents": 19677,
+   "complexes": 355,
+   "fails": 6
+  },
+  "11260": {
+   "trades": 4593,
+   "rents": 14606,
+   "complexes": 304,
+   "fails": 6
+  },
+  "11290": {
+   "trades": 7579,
+   "rents": 16949,
+   "complexes": 227,
+   "fails": 6
+  },
+  "11305": {
+   "trades": 2895,
+   "rents": 5620,
+   "complexes": 164,
+   "fails": 6
+  },
+  "11320": {
+   "trades": 4501,
+   "rents": 10604,
+   "complexes": 217,
+   "fails": 6
+  },
+  "11350": {
+   "trades": 13061,
+   "rents": 34246,
+   "complexes": 339,
+   "fails": 6
+  },
+  "11380": {
+   "trades": 5823,
+   "rents": 18621,
+   "complexes": 549,
+   "fails": 6
+  },
+  "11410": {
+   "trades": 5362,
+   "rents": 13666,
+   "complexes": 318,
+   "fails": 6
+  },
+  "11440": {
+   "trades": 5672,
+   "rents": 23193,
+   "complexes": 365,
+   "fails": 6
+  },
+  "11470": {
+   "trades": 5548,
+   "rents": 21370,
+   "complexes": 474,
+   "fails": 6
+  },
+  "11500": {
+   "trades": 8439,
+   "rents": 27680,
+   "complexes": 693,
+   "fails": 6
+  },
+  "11530": {
+   "trades": 7005,
+   "rents": 20202,
+   "complexes": 627,
+   "fails": 6
+  },
+  "11545": {
+   "trades": 2274,
+   "rents": 6663,
+   "complexes": 172,
+   "fails": 6
+  },
+  "11560": {
+   "trades": 6776,
+   "rents": 21306,
+   "complexes": 292,
+   "fails": 6
+  },
+  "11590": {
+   "trades": 5776,
+   "rents": 17848,
+   "complexes": 260,
+   "fails": 6
+  },
+  "11620": {
+   "trades": 4376,
+   "rents": 11969,
+   "complexes": 335,
+   "fails": 6
+  },
+  "11650": {
+   "trades": 4870,
+   "rents": 30541,
+   "complexes": 744,
+   "fails": 6
+  },
+  "11680": {
+   "trades": 6115,
+   "rents": 44485,
+   "complexes": 706,
+   "fails": 6
+  },
+  "11710": {
+   "trades": 8748,
+   "rents": 38846,
+   "complexes": 458,
+   "fails": 6
+  },
+  "11740": {
+   "trades": 7932,
+   "rents": 31663,
+   "complexes": 560,
+   "fails": 6
+  },
+  "30110": {
+   "trades": 3720,
+   "rents": 5325,
+   "complexes": 150,
+   "fails": 6
+  },
+  "30140": {
+   "trades": 3683,
+   "rents": 6707,
+   "complexes": 188,
+   "fails": 6
+  },
+  "30170": {
+   "trades": 10736,
+   "rents": 17992,
+   "complexes": 287,
+   "fails": 6
+  },
+  "30200": {
+   "trades": 8456,
+   "rents": 19634,
+   "complexes": 262,
+   "fails": 6
+  },
+  "30230": {
+   "trades": 2811,
+   "rents": 4212,
+   "complexes": 146,
+   "fails": 6
+  },
+  "36110": {
+   "trades": 10767,
+   "rents": 34972,
+   "complexes": 247,
+   "fails": 6
+  },
+  "43111": {
+   "trades": 4823,
+   "rents": 7660,
+   "complexes": 143,
+   "fails": 6
+  },
+  "43112": {
+   "trades": 4982,
+   "rents": 6543,
+   "complexes": 147,
+   "fails": 6
+  },
+  "43113": {
+   "trades": 8742,
+   "rents": 14354,
+   "complexes": 208,
+   "fails": 6
+  },
+  "43114": {
+   "trades": 4559,
+   "rents": 7787,
+   "complexes": 144,
+   "fails": 6
+  }
+ }
+}
